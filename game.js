@@ -7,12 +7,12 @@ var keys = {};
 // ball thingy shows 
 ball.x = 200;
 ball.y = 200;
-ball.radius = 20;
+ball.radius = 10;
 ball.color = "magenta";
 
 // ball vecolity?
-ball.vx = 4;
-ball.vy = 4;
+ball.vx = -6;
+ball.vy = 0;
 
 
 
@@ -21,10 +21,10 @@ ball.vy = 4;
 // player line thijngy shows
 player1.x = 20;
 player1.y = canvas.height / 2 - 50;
-player1.width = 20;
+player1.width = 10;
 player1.height = 100;
-player1.color = "blue";
-player1.speed = 4;
+player1.color = "magenta";
+player1.speed = 6;
 
 
 // makes sure that when player presses a key, the system knows (dyslexia)
@@ -45,7 +45,6 @@ function animate()
 {
     context.clearRect(0, 0, canvas.width, canvas.height);
 
-    //YAY THE BALL WORKS  BUUUTTTT it doesnt hit the slider // goes through it 
     
     // ball movement 
     ball.x += ball.vx; // keep messing up with putting x instead of v
@@ -107,19 +106,40 @@ function animate()
     }
 
 
-    //paddle collison but front only
-    if (
+// player1 collision + angles
+if (
     ball.x - ball.radius < player1.right() && 
     ball.x > player1.x &&
     ball.y + ball.radius > player1.top() &&
     ball.y - ball.radius < player1.bottom() &&
     ball.vx < 0 
-    ) 
+)
+{
+    var third = player1.height / 3;
+    var topSection = player1.y + third;
+    var bottomSection = player1.y + third * 2;
+
+
+    if(ball.y < topSection)
     {
-    ball.vx *= -1;
+        ball.vx = 6;
+        ball.vy = -6;
+    }
+
+    else if(ball.y < bottomSection)
+    {
+        ball.vx = 6;
+        ball.vy = 0;
+    }
+
+    else
+    {
+        ball.vx = 6;
+        ball.vy = 6;
+    }
 
     ball.x = player1.right() + ball.radius;
-    }   
+}
 
     player1.drawRect(context);
     ball.drawCircle(context); 
